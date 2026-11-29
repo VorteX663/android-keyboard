@@ -42,6 +42,10 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build debug APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 0.0.0
+          BRANCH_NAME: ${{ github.ref_name }}
         run: ./gradlew --no-daemon --stacktrace assembleUnstableDebug
 
       - name: Upload APK only
